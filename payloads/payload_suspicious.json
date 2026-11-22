@@ -1,0 +1,53 @@
+{
+  "receiver": "webhook-alerts",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SuspiciousLogin",
+        "grafana_folder": "Security",
+        "instance": "idp-01",
+        "severity": "high",
+        "environment": "production",
+        "team": "secops",
+        "source_country": "BR",
+        "user": "a.ivanov"
+      },
+      "annotations": {
+        "summary": "Login from unusual location",
+        "description": "User a.ivanov logged in from Brazil (usual: Russia) via VPN",
+        "runbook_url": "https://example.com/runbook/suspicious-login"
+      },
+      "startsAt": "2024-06-01T09:40:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://grafana.example.com/alerting/grafana/siem003/view",
+      "fingerprint": "1122334455667788",
+      "silenceURL": "https://grafana.example.com/alerting/silence/new?...",
+      "dashboardURL": "https://grafana.example.com/d/siem003/dashboard",
+      "panelURL": "https://grafana.example.com/d/siem003/dashboard?viewPanel=3",
+      "values": {"B": 1},
+      "valueString": "[ var='B' labels={instance=idp-01} value=1 ]"
+    }
+  ],
+  "groupLabels": {"alertname": "SuspiciousLogin"},
+  "commonLabels": {
+    "alertname": "SuspiciousLogin",
+    "grafana_folder": "Security",
+    "instance": "idp-01",
+    "severity": "high",
+    "environment": "production",
+    "team": "secops",
+    "source_country": "BR",
+    "user": "a.ivanov"
+  },
+  "commonAnnotations": {
+    "summary": "Login from unusual location",
+    "description": "User a.ivanov logged in from Brazil (usual: Russia) via VPN",
+    "runbook_url": "https://example.com/runbook/suspicious-login"
+  },
+  "externalURL": "https://grafana.example.com",
+  "version": "4",
+  "groupKey": "{}/{alertname=\"SuspiciousLogin\"}:{alertname=\"SuspiciousLogin\"}",
+  "truncatedAlerts": 0
+}

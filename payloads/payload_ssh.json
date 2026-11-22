@@ -1,0 +1,53 @@
+{
+  "receiver": "webhook-alerts",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SSHBruteForce",
+        "grafana_folder": "Security",
+        "instance": "bastion-01",
+        "severity": "critical",
+        "environment": "production",
+        "team": "secops",
+        "mitre_tactic": "TA0006",
+        "source_ip": "203.0.113.45"
+      },
+      "annotations": {
+        "summary": "Multiple failed SSH logins detected",
+        "description": "120 failed login attempts from 203.0.113.45 in 5 minutes",
+        "runbook_url": "https://example.com/runbook/ssh-bruteforce"
+      },
+      "startsAt": "2024-06-01T03:12:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://grafana.example.com/alerting/grafana/sec001/view",
+      "fingerprint": "f1e2d3c4b5a69788",
+      "silenceURL": "https://grafana.example.com/alerting/silence/new?...",
+      "dashboardURL": "https://grafana.example.com/d/sec001/dashboard",
+      "panelURL": "https://grafana.example.com/d/sec001/dashboard?viewPanel=1",
+      "values": {"B": 120},
+      "valueString": "[ var='B' labels={instance=bastion-01} value=120 ]"
+    }
+  ],
+  "groupLabels": {"alertname": "SSHBruteForce"},
+  "commonLabels": {
+    "alertname": "SSHBruteForce",
+    "grafana_folder": "Security",
+    "instance": "bastion-01",
+    "severity": "critical",
+    "environment": "production",
+    "team": "secops",
+    "mitre_tactic": "TA0006",
+    "source_ip": "203.0.113.45"
+  },
+  "commonAnnotations": {
+    "summary": "Multiple failed SSH logins detected",
+    "description": "120 failed login attempts from 203.0.113.45 in 5 minutes",
+    "runbook_url": "https://example.com/runbook/ssh-bruteforce"
+  },
+  "externalURL": "https://grafana.example.com",
+  "version": "4",
+  "groupKey": "{}/{alertname=\"SSHBruteForce\"}:{alertname=\"SSHBruteForce\"}",
+  "truncatedAlerts": 0
+}

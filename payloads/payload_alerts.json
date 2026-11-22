@@ -1,0 +1,66 @@
+{
+  "receiver": "webhook-alerts",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PortScanDetected",
+        "grafana_folder": "Security",
+        "instance": "fw-edge-01",
+        "severity": "medium",
+        "environment": "production",
+        "team": "netsec",
+        "source_ip": "198.51.100.7"
+      },
+      "annotations": {
+        "summary": "Port scan from external IP",
+        "description": "198.51.100.7 scanned 500 ports on fw-edge-01 in 60s",
+        "runbook_url": "https://example.com/runbook/portscan"
+      },
+      "startsAt": "2024-06-01T18:20:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://grafana.example.com/alerting/grafana/net004/view",
+      "fingerprint": "aaaabbbbccccdddd",
+      "silenceURL": "https://grafana.example.com/alerting/silence/new?...",
+      "dashboardURL": "https://grafana.example.com/d/net004/dashboard",
+      "panelURL": "https://grafana.example.com/d/net004/dashboard?viewPanel=1",
+      "values": {"B": 500},
+      "valueString": "[ var='B' labels={instance=fw-edge-01} value=500 ]"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PrivilegeEscalation",
+        "grafana_folder": "Security",
+        "instance": "app-server-03",
+        "severity": "critical",
+        "environment": "production",
+        "team": "secops",
+        "mitre_tactic": "TA0004",
+        "user": "svc_backup"
+      },
+      "annotations": {
+        "summary": "Privilege escalation attempt",
+        "description": "User svc_backup executed sudo -i without approval",
+        "runbook_url": "https://example.com/runbook/privesc"
+      },
+      "startsAt": "2024-06-01T18:21:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://grafana.example.com/alerting/grafana/sec005/view",
+      "fingerprint": "eeeeffff00001111",
+      "silenceURL": "https://grafana.example.com/alerting/silence/new?...",
+      "dashboardURL": "https://grafana.example.com/d/sec005/dashboard",
+      "panelURL": "https://grafana.example.com/d/sec005/dashboard?viewPanel=2",
+      "values": {"B": 1},
+      "valueString": "[ var='B' labels={instance=app-server-03} value=1 ]"
+    }
+  ],
+  "groupLabels": {"alertname": ""},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "https://grafana.example.com",
+  "version": "4",
+  "groupKey": "{}/{}:{}",
+  "truncatedAlerts": 0
+}

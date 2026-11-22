@@ -1,0 +1,36 @@
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+
+class Alert(BaseModel):
+    status: str
+    labels: dict[str, Any] = Field(default_factory=dict)
+    annotations: dict[str, Any] = Field(default_factory=dict)
+    fingerprint: str | None = Field(min_length=1)
+    startsAt: str | None = None
+    endsAt: str | None = None
+    model_config = {"extra": "allow"}
+
+
+class WebhookPayload(BaseModel):
+    status: str | None = None
+    alerts: list[Alert]
+    commonLabels: dict[str, Any] = Field(default_factory=dict)
+    commonAnnotations: dict[str, Any] = Field(default_factory=dict)
+    model_config = {"extra": "allow"}
+
+
+class EnrichedAlert(BaseModel):
+    alertname: str
+    severity: str
+    instance: str
+    description: str
+    source_ip: str | None = None
+    user: str | None = None
+    mitre_tactic: str | None = None
+    environment: str | None = None
+
+
+class LLMVerdict(BaseModel):
+    verdict: str

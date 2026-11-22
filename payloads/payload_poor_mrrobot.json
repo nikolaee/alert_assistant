@@ -1,0 +1,27 @@
+{
+  "receiver": "webhook-alerts",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "FailedLoginSpike",
+        "instance": "idp-01"
+      },
+      "annotations": {},
+      "fingerprint": "deadbeefdeadbeef",
+      "valueString": "[ var='B' labels={instance=idp-01} value=42 ]"
+    }
+  ],
+  "groupLabels": {"alertname": "FailedLoginSpike"},
+  "commonLabels": {"alertname": "FailedLoginSpike", "instance": "idp-01"},
+  "commonAnnotations": {},
+  "externalURL": "https://grafana.example.com/",
+  "version": "1",
+  "groupKey": "webhook-alerts-deadbeefdeadbeef-1712944384",
+  "truncatedAlerts": 0,
+  "orgId": 1,
+  "title": "[FIRING:1] FailedLoginSpike critical idp-01",
+  "state": "alerting",
+  "message": "**Firing**\n\nValue: 42\nLabels:\n - alertname = FailedLoginSpike\n - instance = idp-01\n - severity = critical\n..."
+}

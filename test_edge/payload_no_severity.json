@@ -1,0 +1,23 @@
+{
+  "receiver": "webhook-alerts",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SuspiciousOutboundTraffic"
+      },
+      "annotations": {},
+      "startsAt": "2024-06-01T20:00:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "0000000000000001"
+    }
+  ],
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "https://grafana.example.com",
+  "version": "4",
+  "groupKey": "{}/{}:{}",
+  "truncatedAlerts": 0
+}

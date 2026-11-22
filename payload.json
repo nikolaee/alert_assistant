@@ -1,0 +1,53 @@
+{
+  "receiver": "webhook-alerts",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HighCPUUsage",
+        "grafana_folder": "Infrastructure",
+        "instance": "server-01",
+        "severity": "critical",
+        "environment": "production",
+        "team": "infra"
+      },
+      "annotations": {
+        "summary": "Production server CPU spike",
+        "description": "CPU usage exceeded 90% for 5 minutes",
+        "runbook_url": "https://example.com/runbook/high-cpu"
+      },
+      "startsAt": "2024-06-01T12:34:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://grafana.example.com/alerting/grafana/abc123/view",
+      "fingerprint": "a1b2c3d4e5f67890",
+      "silenceURL": "https://grafana.example.com/alerting/silence/new?...",
+      "dashboardURL": "https://grafana.example.com/d/abc123/dashboard",
+      "panelURL": "https://grafana.example.com/d/abc123/dashboard?viewPanel=2",
+      "values": {
+        "B": 94.2
+      },
+      "valueString": "[ var='B' labels={instance=server-01} value=94.2 ]"
+    }
+  ],
+  "groupLabels": {
+    "alertname": "HighCPUUsage"
+  },
+  "commonLabels": {
+    "alertname": "HighCPUUsage",
+    "grafana_folder": "Infrastructure",
+    "instance": "server-01",
+    "severity": "critical",
+    "environment": "production",
+    "team": "infra"
+  },
+  "commonAnnotations": {
+    "summary": "Production server CPU spike",
+    "description": "CPU usage exceeded 90% for 5 minutes",
+    "runbook_url": "https://example.com/runbook/high-cpu"
+  },
+  "externalURL": "https://grafana.example.com",
+  "version": "4",
+  "groupKey": "{}/{alertname=\"HighCPUUsage\"}:{alertname=\"HighCPUUsage\"}",
+  "truncatedAlerts": 0
+}
