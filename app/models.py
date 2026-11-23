@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -33,4 +33,5 @@ class EnrichedAlert(BaseModel):
 
 
 class LLMVerdict(BaseModel):
-    verdict: str
+    verdict: Literal["needs_investigation", "likely_false_positive"]
+    reasoning: str = Field(min_length=1, max_length=500)

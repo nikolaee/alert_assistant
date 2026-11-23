@@ -1,2 +1,6 @@
-from .adapters import get_alertname, get_description, get_instance, get_severity
-from .llm 
+from app.models import EnrichedAlert, LLMVerdict
+
+
+def compute_verdict(alert: EnrichedAlert) -> LLMVerdict:
+    verdict = LLMVerdict(verdict="needs_investigation", reasoning="Zaglushka")
+    return verdict
