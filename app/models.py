@@ -31,6 +31,13 @@ class EnrichedAlert(BaseModel):
     mitre_tactic: str | None = None
     environment: str | None = None
 
+    def to_prompt_block(self) -> str:
+        lines = []
+        for name, value in self.model_dump().items():
+            text = " ".join(str(value).split()) if value is not None else ""
+            lines.append(f"{name}: {text[:500] or 'unknown'}")
+        return "\n".join(lines)
+
 
 class LLMVerdict(BaseModel):
     verdict: Literal["needs_investigation", "likely_false_positive"]
