@@ -22,10 +22,10 @@ class WebhookPayload(BaseModel):
 
 
 class EnrichedAlert(BaseModel):
-    alertname: str
-    severity: str
-    instance: str
-    description: str
+    alertname: str | None = None
+    severity: str | None = None
+    instance: str | None = None
+    description: str | None = None
     source_ip: str | None = None
     user: str | None = None
     mitre_tactic: str | None = None
