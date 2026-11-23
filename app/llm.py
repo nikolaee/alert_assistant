@@ -1,8 +1,12 @@
 import json, re, os
+from app.models import LLMVerdict
 from openai import OpenAI
 USE_MOCK = os.getenv("USE_MOCK", "1") == "1"
 
-FALLBACK = {"verdict": "needs_investigation", 
+FALLBACK = LLMVerdict(
+    
+)
+{"verdict": "needs_investigation", 
             "reasoning": "LLM is unavailable, manual review required"}
 
 client = OpenAI(
