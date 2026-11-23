@@ -1,12 +1,11 @@
 from fastapi import FastAPI
 
 from app.adapters import build_enriched
+from app.idempotency import clear, mark_seen, seen
 from app.models import LLMVerdict, WebhookPayload
 from app.verdict import compute_verdict
 
 app = FastAPI(title="Alert triage")
-
-_seen: set[str] = set()
 
 
 @app.get("/health")
@@ -16,18 +15,20 @@ def health() -> dict[str, str]:
 
 @app.post("/webhook")
 def webhook(payload: WebhookPayload) -> dict[str, LLMVerdict]:
-    results = {}
-    alerts = payload.alerts
-    for a in alerts:
-        fp = a.fingerprint
-        if a.status.lower() == "resolved":
-            _seen.discard(fp)
+    results: dict[str, LLMVerdict] = {}
+
+    for alert in payload.alerts:
+        fingerprint = alert.fingerprint
+
+        if alert.status.lower() == "resolved":
+            clear(fingerprint)
             continue
-        if fp in _seen:
+
+        if seen(fingerprint):
             continue
-        enriched = build_enriched(a, payload)
-        verdict = compute_verdict(enriched)
-        results[fp] = verdict
-        _seen.add(fp)
+
+        # Сначала решение, потом фиксация: при сбое LLM алерт не потеряется.
+        results[fingerprint] = compute_verdict(build_enriched(alert, payload))
+        mark_seen(fingerprint)
 
     return results

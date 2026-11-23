@@ -7,7 +7,7 @@ class Alert(BaseModel):
     status: str
     labels: dict[str, Any] = Field(default_factory=dict)
     annotations: dict[str, Any] = Field(default_factory=dict)
-    fingerprint: str | None = Field(min_length=1)
+    fingerprint: str = Field(min_length=1)
     startsAt: str | None = None
     endsAt: str | None = None
     model_config = {"extra": "allow"}

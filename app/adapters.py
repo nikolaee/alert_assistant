@@ -1,5 +1,3 @@
-import pydantic
-
 from app.models import Alert, EnrichedAlert, WebhookPayload
 
 
@@ -54,26 +52,14 @@ def get_environment(alert: Alert) -> str | None:
 # ///PLACEHOLDERS ON QUESTION
 
 
-def build_enriched(alert: Alert, payload: WebhookPayload) -> EnrichedAlert | None:
-    alertname = get_alertname(alert)
-    severity = get_severity(alert, payload)
-    instance = get_instance(alert)
-    description = get_description(alert)
-    source_ip = get_source_ip(alert)
-    mitre_tactic = get_mitre(alert)
-    environment = get_environment(alert)
-    user = get_user(alert)
-    try:
-        enrichedAlert = EnrichedAlert(
-            alertname=alertname,
-            severity=severity,
-            instance=instance,
-            description=description,
-            source_ip=source_ip,
-            mitre_tactic=mitre_tactic,
-            user=user,
-            environment=environment,
-        )
-    except pydantic.ValidationError:
-        return None
-    return enrichedAlert
+def build_enriched(alert: Alert, payload: WebhookPayload) -> EnrichedAlert:
+    return EnrichedAlert(
+        alertname=get_alertname(alert),
+        severity=get_severity(alert, payload),
+        instance=get_instance(alert),
+        description=get_description(alert),
+        source_ip=get_source_ip(alert),
+        user=get_user(alert),
+        mitre_tactic=get_mitre(alert),
+        environment=get_environment(alert),
+    )
