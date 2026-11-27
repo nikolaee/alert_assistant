@@ -1,3 +1,4 @@
+from app.critic import review_false_positive
 from app.llm import ask_llm_with_fallback
 from app.models import EnrichedAlert, LLMVerdict, EvidenceItem
 from app.tools import ToolContext
@@ -34,4 +35,7 @@ def compute_verdict(alert: EnrichedAlert, fingerprint: str, history: HistoryStor
         history=history,
         environment=alert.environment,
     )
-    return ask_llm_with_fallback(alert.to_prompt_block(), context)
+    draft = ask_llm_with_fallback(alert.to_prompt_block(), context)
+    if draft.verdict == "likely_false_positive":
+        return review_false_positive(alert.to_prompt_block(), draft)
+    return draft

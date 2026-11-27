@@ -80,3 +80,8 @@ class LLMVerdict(BaseModel):
     verdict: Verdict
     reasoning: str = Field(min_length=1, max_length=500)
     evidence: list[EvidenceItem] = Field(default_factory=list, max_length=5)
+
+class CriticDecision(BaseModel):
+    approve: bool
+    reason: str = Field(min_length=1, max_length=300)
+    

@@ -1,12 +1,12 @@
-from app.tools import ToolContext, run_tool, tool_specs
 import json
 import os
 
 from openai import OpenAI
 
-from app.models import LLMVerdict, EvidenceItem
+from app.models import EvidenceItem, LLMVerdict
 from app.parser import _strip_markdown
 from app.prompts import SYSTEM_PROMPT
+from app.tools import ToolContext, run_tool, tool_specs
 
 USE_MOCK = os.getenv("USE_MOCK", "1") == "1"
 MAX_STEPS = int(os.getenv("TOOL_MAX_STEPS", 3))
@@ -86,9 +86,9 @@ def _run_agent(prompt_block: str, context: ToolContext) -> LLMVerdict:
         _parse_llm_output(response.choices[0].message.content or ""), evidence,
     )
         
-def _call_model(messages: list[dict], *, with_tools: bool):
+def _call_model(messages: list[dict], *, with_tools: bool, model = os.environ["OPENAI_MODEL"]):
     kwargs = {
-        "model": os.environ["OPENAI_MODEL"],
+        "model": model,
         "messages": messages,
         "temperature": 0,
         "max_tokens": 800,
