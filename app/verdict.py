@@ -1,7 +1,8 @@
-from app.models import EnrichedAlert, LLMVerdict
-
-
-def compute_verdict(alert: EnrichedAlert) -> LLMVerdict:
+from app.llm import ask_llm_with_fallback
+from app.models import EnrichedAlert, LLMVerdict, EvidenceItem
+from app.tools import ToolContext
+from app.ports import HistoryStore
+def compute_verdict(alert: EnrichedAlert, fingerprint: str, history: HistoryStore) -> LLMVerdict:
     """Pre-filter для очевидных случаев, LLM — только для серой зоны.
 
     В блоке 4 последняя ветка заменится на вызов LLM.
@@ -14,6 +15,7 @@ def compute_verdict(alert: EnrichedAlert) -> LLMVerdict:
         return LLMVerdict(
             verdict="needs_investigation",
             reasoning="Rule: critical SSH alert requires manual review.",
+            evidence=[]
         )
 
     # Правило: без severity и description гадать нельзя.
@@ -21,10 +23,15 @@ def compute_verdict(alert: EnrichedAlert) -> LLMVerdict:
         return LLMVerdict(
             verdict="needs_investigation",
             reasoning="Rule: insufficient data (no severity and description).",
+            evidence=[]
         )
 
     # Серая зона: здесь в блоке 4 будет ask_llm_safe(...).
-    return LLMVerdict(
-        verdict="needs_investigation",
-        reasoning="Stage 2 stub: gray zone, LLM not connected yet.",
+    context = ToolContext(
+        fingerprint=fingerprint,
+        alertname=alert.alertname,
+        instance=alert.instance,
+        history=history,
+        environment=alert.environment,
     )
+    return ask_llm_with_fallback(alert.to_prompt_block(), context)

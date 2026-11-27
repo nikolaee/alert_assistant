@@ -1,0 +1,28 @@
+{
+  "1122334455667788": [
+    {"verdict": "likely_false_positive", "duration_sec": 120, "labeled_by": "analyst", "occurred_at": "2026-11-26T08:15:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 95, "labeled_by": "analyst", "occurred_at": "2026-11-26T09:20:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 130, "labeled_by": "analyst", "occurred_at": "2026-11-26T10:05:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 110, "labeled_by": "analyst", "occurred_at": "2026-11-26T11:40:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 105, "labeled_by": "analyst", "occurred_at": "2026-11-26T13:10:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 90, "labeled_by": "analyst", "occurred_at": "2026-11-26T14:25:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 140, "labeled_by": "analyst", "occurred_at": "2026-11-26T16:00:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 100, "labeled_by": "analyst", "occurred_at": "2026-11-26T18:30:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 115, "labeled_by": "analyst", "occurred_at": "2026-11-26T20:10:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 125, "labeled_by": "analyst", "occurred_at": "2026-11-26T22:45:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 80, "labeled_by": "analyst", "occurred_at": "2026-11-27T00:20:00Z"},
+    {"verdict": "needs_investigation", "duration_sec": 300, "labeled_by": "analyst", "occurred_at": "2026-11-27T01:05:00Z"}
+  ],
+  "9a8b7c6d5e4f3a2b": [
+    {"verdict": "likely_false_positive", "duration_sec": 300, "labeled_by": "model", "occurred_at": "2026-11-25T22:10:00Z"},
+    {"verdict": "needs_investigation", "duration_sec": 1800, "labeled_by": "analyst", "occurred_at": "2026-11-26T03:40:00Z"}
+  ],
+  "57c6d9296de2ad39": [
+    {"verdict": "likely_false_positive", "duration_sec": 45, "labeled_by": "analyst", "occurred_at": "2026-11-26T12:00:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 60, "labeled_by": "analyst", "occurred_at": "2026-11-26T12:10:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 30, "labeled_by": "analyst", "occurred_at": "2026-11-26T12:20:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 75, "labeled_by": "analyst", "occurred_at": "2026-11-26T12:30:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 50, "labeled_by": "analyst", "occurred_at": "2026-11-26T12:40:00Z"},
+    {"verdict": "likely_false_positive", "duration_sec": 90, "labeled_by": "analyst", "occurred_at": "2026-11-26T12:50:00Z"}
+  ]
+}

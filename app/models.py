@@ -1,9 +1,15 @@
+from datetime import datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
 
 class Alert(BaseModel):
+    """Один алерт из вебхука Grafana.
+
+    Входной контракт /webhook: известные поля типизированы, остальные разрешены.
+    """
+
     status: str
     labels: dict[str, Any] = Field(default_factory=dict)
     annotations: dict[str, Any] = Field(default_factory=dict)
@@ -13,7 +19,28 @@ class Alert(BaseModel):
     model_config = {"extra": "allow"}
 
 
+# Единый словарь вердиктов: используется в LLMVerdict, HistoryEvent и VerdictRecord.
+Verdict = Literal["needs_investigation",
+                "likely_false_positive"]
+
+
+class EvidenceItem(BaseModel):
+    """Один факт от инструмента: источник и краткая выжимка.
+
+    Прикрепляется к вердикту кодом; используется в ответе и критиком.
+    """
+
+    source: str = Field(min_length=1, max_length=32)
+    summary: str = Field(min_length=1, max_length=200)
+    observed_at: datetime | None = None
+
+
 class WebhookPayload(BaseModel):
+    """Тело POST /webhook от Grafana.
+
+    Валидируется на границе; неизвестные поля разрешены через extra="allow".
+    """
+
     status: str | None = None
     alerts: list[Alert]
     commonLabels: dict[str, Any] = Field(default_factory=dict)
@@ -22,6 +49,11 @@ class WebhookPayload(BaseModel):
 
 
 class EnrichedAlert(BaseModel):
+    """Промежуточная модель для промпта: только 8 значимых полей алерта.
+
+    Собирается адаптером; в текст превращается методом to_prompt_block().
+    """
+
     alertname: str | None = None
     severity: str | None = None
     instance: str | None = None
@@ -40,5 +72,11 @@ class EnrichedAlert(BaseModel):
 
 
 class LLMVerdict(BaseModel):
-    verdict: Literal["needs_investigation", "likely_false_positive"]
+    """Строгий выход LLM: вердикт, обоснование и evidence.
+
+    Возвращается из /webhook; evidence добавляет код после tool loop.
+    """
+
+    verdict: Verdict
     reasoning: str = Field(min_length=1, max_length=500)
+    evidence: list[EvidenceItem] = Field(default_factory=list, max_length=5)
