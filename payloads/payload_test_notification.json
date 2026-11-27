@@ -1,0 +1,19 @@
+{
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "TestAlert",
+        "instance": "Grafana",
+        "severity": "low",
+        "environment": "test"
+      },
+      "annotations": {
+        "summary": "Notification test",
+        "description": "Notification test"
+      },
+      "fingerprint": "57c6d9296de2ad39"
+    }
+  ]
+}
