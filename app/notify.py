@@ -13,6 +13,9 @@ from app.models import EnrichedAlert, LLMVerdict
 
 logger = logging.getLogger(__name__)
 
+# httpx на INFO печатает полный URL, включая токен бота.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
 _API_URL = "https://api.telegram.org/bot{token}/sendMessage"
 
 
@@ -53,22 +56,34 @@ def send_message(text: str) -> None:
         logger.warning("Telegram is enabled, but token or chat_id is empty")
         return
 
+    proxy = os.getenv("TELEGRAM_PROXY") or None
+
     try:
-        response = httpx.post(
-            _API_URL.format(token=token),
-            json={
-                "chat_id": chat_id,
-                "text": text[:4096],
-                "disable_web_page_preview": True,
-            },
-            timeout=5.0,
+        with httpx.Client(proxy=proxy, timeout=5.0, trust_env=False) as client:
+            response = client.post(
+                _API_URL.format(token=token),
+                json={
+                    "chat_id": chat_id,
+                    "text": text[:4096],
+                    "disable_web_page_preview": True,
+                },
+            )
+            response.raise_for_status()
+            payload = response.json()
+            if not payload.get("ok"):
+                logger.warning("Telegram API error: %s", payload.get("description"))
+    except httpx.HTTPStatusError as exc:
+        try:
+            description = exc.response.json().get("description")
+        except Exception:
+            description = None
+        logger.warning(
+            "Telegram send failed: HTTP %s %s",
+            exc.response.status_code,
+            description or "",
         )
-        response.raise_for_status()
-        payload = response.json()
-        if not payload.get("ok"):
-            logger.warning("Telegram API error: %s", payload.get("description"))
     except Exception as exc:
-        logger.warning("Telegram send failed: %s", exc)
+        logger.warning("Telegram send failed: %s", type(exc).__name__)
 
 
 def notify_verdict(
