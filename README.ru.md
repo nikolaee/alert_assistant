@@ -3,7 +3,7 @@
 Прототип ИИ-агента для первичного триажа ИБ-алертов из Grafana.
 
 ```
-Grafana → POST /webhook → pre-filter → агент (история алертов) → критик → JSON + Telegram
+Grafana → POST /webhook → pre-filter → агент (история алертов) → критик → JSON
 ```
 
 Очевидное закрывается правилом. Для «серой зоны» агент сам решает сходить
@@ -18,7 +18,7 @@ Grafana → POST /webhook → pre-filter → агент (история алер
 | SuspiciousLogin | агент смотрит историю; при нехватке данных — `needs_investigation` |
 | TestAlert (`environment: test`) | история 6/6 FP + test → `likely_false_positive`, критик одобряет |
 | MalwareDetected | слабая история → `needs_investigation` |
-| повторный алерт | `{}`, без нового сообщения в Telegram |
+| повторный алерт | `{}`, без повторной обработки |
 
 ## Запуск
 
@@ -33,17 +33,6 @@ cp .env.example .env
 
 ```
 OPENAI_API_KEY=...
-TELEGRAM_BOT_TOKEN=...
-TELEGRAM_CHAT_ID=...
-NOTIFY_ENABLED=1
-# если api.telegram.org недоступен:
-TELEGRAM_PROXY=http://127.0.0.1:9697
-```
-
-Проверка Telegram:
-
-```bash
-python -m app.notify
 ```
 
 Запуск сервиса:
@@ -73,7 +62,7 @@ curl -s -X POST localhost:8000/webhook -H 'Content-Type: application/json' \
 curl -s -X POST localhost:8000/webhook -H 'Content-Type: application/json' \
   --data @payloads/payload_malware.json
 
-# 5. дубликат: {} и без сообщения
+# 5. дубликат: {} и без повторной обработки
 curl -s -X POST localhost:8000/webhook -H 'Content-Type: application/json' \
   --data @payloads/payload_test_notification.json
 ```
@@ -84,6 +73,6 @@ curl -s -X POST localhost:8000/webhook -H 'Content-Type: application/json' \
 - идемпотентность in-memory, один процесс;
 - на вебхуке нет auth;
 - нет eval на реальной разметке;
-- Telegram — временный канал вывода.
+- вывод — только JSON-ответ `/webhook`.
 
 `.env` в git не коммитится. Секреты — только локально.

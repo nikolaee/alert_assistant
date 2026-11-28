@@ -22,7 +22,7 @@ Grafana webhook
                     └── rejected / failed ──► needs_investigation
       │
       ▼
-  JSON response + optional Telegram message
+  JSON response
 ```
 
 ## Why
@@ -44,7 +44,7 @@ This project explores a conservative human-in-the-loop setup:
 | `payload_suspicious.json` | agent checks history; insufficient context → `needs_investigation` |
 | `payload_test_notification.json` | test alert + 6/6 analyst-confirmed FP → `likely_false_positive`, critic approves |
 | `payload_malware.json` | weak history → `needs_investigation` |
-| repeated alert | `{}` and no duplicate Telegram message |
+| repeated alert | `{}` and no duplicate processing |
 
 ## Quick start
 
@@ -85,30 +85,6 @@ curl -s -X POST localhost:8000/webhook -H 'Content-Type: application/json' \
   --data @payloads/payload_test_notification.json
 ```
 
-## Telegram (optional)
-
-Set in `.env`:
-
-```
-NOTIFY_ENABLED=1
-TELEGRAM_BOT_TOKEN=...
-TELEGRAM_CHAT_ID=...
-```
-
-If `api.telegram.org` is blocked, set a local proxy:
-
-```
-TELEGRAM_PROXY=http://127.0.0.1:9697
-```
-
-Check the bot:
-
-```bash
-python -m app.notify
-```
-
-Notification failures are logged and never break the webhook.
-
 ## Project layout
 
 ```
@@ -121,7 +97,6 @@ app/
   critic.py        fail-closed review of false-positive drafts
   tools.py         whitelisted read-only tools
   storage/local.py JSON history store
-  notify.py        optional Telegram output
   ports.py         storage interfaces
 data/
   alert_history.json
@@ -137,7 +112,7 @@ tests/
 pytest -q
 ```
 
-Tests are offline: LLM calls are mocked and Telegram is disabled.
+Tests are offline: LLM calls are mocked and no network is used.
 
 ## Limitations
 
@@ -145,8 +120,8 @@ Tests are offline: LLM calls are mocked and Telegram is disabled.
 - idempotency is in-memory and single-process;
 - the webhook has no authentication;
 - no evaluation on real analyst-labeled data yet;
-- Telegram is a temporary demo channel;
-- the tool set is intentionally tiny.
+- the tool set is intentionally tiny;
+- output is the JSON response from `/webhook` only.
 
 ## Roadmap
 
