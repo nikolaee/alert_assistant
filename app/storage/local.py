@@ -1,11 +1,13 @@
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 from app.ports import HistoryEvent
 
-_HISTORY_PATH = Path(__file__).resolve().parents[2] / "data" / "alert_history.json"
+_DATA_DIR = Path(__file__).resolve().parents[2] / os.getenv("DATA_DIR", "data")
+_HISTORY_PATH = _DATA_DIR / "alert_history.json"
 _ALLOWED_VERDICTS = {"needs_investigation", "likely_false_positive"}
 _ALLOWED_LABELS = {"analyst", "model", "system"}
 
